@@ -139,7 +139,7 @@ Hace falta Windows, Python con NumPy y Pillow, y tener el juego instalado. Si no
 **El mod para jugar** es lo que hay en `Content/`: los `.mod` y un `.ini` por idioma.
 
 1. `python construir.py mod <copia>` lo compila en los once idiomas (unos cuatro minutos); con `es` o `en ru` detrás, solo en esos. La copia tiene que ser limpia, sin Ninja ni Toolkit, y los scripts originales salen de `fuentes/scripts-xx.zip`, uno por idioma.
-2. `python publicar.py 3862058196` actualiza el del Workshop. Sin número publica uno nuevo, **oculto**, con `preview.jpg` de portada y la descripción de `workshop.txt`; se hace visible desde su página. `describir.ps1` cambia después el título y la descripción. Hace falta tener Steam abierto y haber aceptado el acuerdo del Workshop.
+2. `python publicar.py 3862058196` actualiza el del Workshop. Sin número publica uno nuevo, **oculto**, con `preview.jpg` de portada y la descripción de `workshop.txt`; se hace visible desde su página. `describir.ps1` cambia después el título y la descripción, o lo hace público. Hace falta tener Steam abierto y haber aceptado el acuerdo del Workshop.
 
 Para rehacer un modelo: `python modelos_bob.py AD_SOL` (calca su pintura, llama a Bob y lo comprueba), y después `mallas`, el guion `mallas.d` y `recoger`, de la tabla de abajo. Las pinturas se piden con `imagenes/pedir.sh` y se recortan con `imagenes/recortar.py`. Las dos láminas de referencia que usa `pedir.sh` llevan arte del juego y no están aquí.
 
