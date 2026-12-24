@@ -1,0 +1,14 @@
+Content/
+fuentes/*
+!fuentes/LEEME.md
+bob/bob.exe
+imagenes/descartadas/
+imagenes/referencias/
+imagenes/registro/
+pruebas/partidas/
+pruebas/*.vdf
+pruebas/*.log
+pruebas/*.png
+pruebas/*.lock
+historia/*.log
+__pycache__/

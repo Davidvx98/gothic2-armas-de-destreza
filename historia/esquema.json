@@ -1,0 +1,242 @@
+{
+ "type": "object",
+ "properties": {
+  "titulo": {
+   "type": "string"
+  },
+  "ficha": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "paginas": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "diario": {
+   "type": "string"
+  },
+  "lares_quien": {
+   "type": "object",
+   "properties": {
+    "opcion": {
+     "type": "string"
+    },
+    "frases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "quien": {
+        "type": "string",
+        "enum": [
+         "heroe",
+         "otro"
+        ]
+       },
+       "texto": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "quien",
+       "texto"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diario": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "opcion",
+    "frases",
+    "diario"
+   ],
+   "additionalProperties": false
+  },
+  "lares_pistas": {
+   "type": "object",
+   "properties": {
+    "opcion": {
+     "type": "string"
+    },
+    "frases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "quien": {
+        "type": "string",
+        "enum": [
+         "heroe",
+         "otro"
+        ]
+       },
+       "texto": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "quien",
+       "texto"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diario": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "opcion",
+    "frases",
+    "diario"
+   ],
+   "additionalProperties": false
+  },
+  "cassia": {
+   "type": "object",
+   "properties": {
+    "opcion": {
+     "type": "string"
+    },
+    "frases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "quien": {
+        "type": "string",
+        "enum": [
+         "heroe",
+         "otro"
+        ]
+       },
+       "texto": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "quien",
+       "texto"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diario": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "opcion",
+    "frases",
+    "diario"
+   ],
+   "additionalProperties": false
+  },
+  "jesper": {
+   "type": "object",
+   "properties": {
+    "opcion": {
+     "type": "string"
+    },
+    "frases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "quien": {
+        "type": "string",
+        "enum": [
+         "heroe",
+         "otro"
+        ]
+       },
+       "texto": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "quien",
+       "texto"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diario": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "opcion",
+    "frases",
+    "diario"
+   ],
+   "additionalProperties": false
+  },
+  "ramirez": {
+   "type": "object",
+   "properties": {
+    "opcion": {
+     "type": "string"
+    },
+    "frases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "quien": {
+        "type": "string",
+        "enum": [
+         "heroe",
+         "otro"
+        ]
+       },
+       "texto": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "quien",
+       "texto"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "diario": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "opcion",
+    "frases",
+    "diario"
+   ],
+   "additionalProperties": false
+  },
+  "historia": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "titulo",
+  "ficha",
+  "paginas",
+  "diario",
+  "lares_quien",
+  "lares_pistas",
+  "cassia",
+  "jesper",
+  "ramirez",
+  "historia"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,65 @@
+[h1]English[/h1]
+An old assassin hid his collection of blades all over the island, and now he cannot remember where. His notebook has been among your things since the penal colony.
+
+This is the complete Night of the Raven campaign with fifteen new unique weapons for characters who raise [b]dexterity[/b] instead of strength.
+
+[b]The game texts are in Spanish only.[/b]
+
+[list]
+[*][b]Daggers[/b]: faster attacks, more damage from behind.
+[*][b]Fine swords[/b]: longer reach, each with its own effect.
+[*][b]Pairs[/b]: one blade in each hand, with their own animations.
+[*][b]Double blades[/b]: two-handed weapons with a blade at each end.
+[/list]
+[b]How it plays[/b]
+[list]
+[*]These weapons use your dexterity for damage. All other weapons work as usual.
+[*]Each one has its own effect: poison, bleeding, fire, parries, gold for every kill, even a small chance to kill in one blow.
+[*]No quest markers. The old man's notebook gives one clue for each weapon.
+[*]Lares and the thieves' guild tell the rest of his story. The new conversations have subtitles but no voices.
+[*]Lares teaches you to fight with two blades, for learning points.
+[/list]
+[b]Before you start[/b]
+[list]
+[*]Requires Night of the Raven and a [b]new game[/b]. It has its own saved games.
+[*]It does not need any other mod.
+[*]First version. Weapons, conversations and worlds were tested one by one, but not in a full playthrough. Please report anything odd in the comments.
+[/list]
+
+[h1]Español[/h1]
+Un viejo asesino escondió su colección de hojas por toda la isla y ya no recuerda dónde. Su cuaderno está entre tus cosas desde la colonia penal.
+
+Es la campaña completa de La Noche del Cuervo con quince armas únicas nuevas para personajes que suben [b]destreza[/b] en vez de fuerza.
+
+[b]Los textos del juego están solo en español.[/b]
+
+[list]
+[*][b]Dagas[/b]: atacan más rápido y hacen más daño por la espalda.
+[*][b]Espadas finas[/b]: más alcance, cada una con su efecto.
+[*][b]Parejas[/b]: una hoja en cada mano, con sus propias animaciones.
+[*][b]Hojas dobles[/b]: armas a dos manos con una hoja en cada punta.
+[/list]
+[b]Cómo se juega[/b]
+[list]
+[*]Con estas armas pega tu destreza. Las demás armas funcionan como siempre.
+[*]Cada una tiene su propio efecto: veneno, heridas, fuego, desvíos, oro por cada enemigo vencido y hasta una pequeña probabilidad de matar de un solo golpe.
+[*]No hay marcas en el mapa. El cuaderno del viejo da una pista de cada arma.
+[*]Lares y la cofradía de ladrones cuentan el resto de su historia. Las conversaciones nuevas van con subtítulos y sin voz.
+[*]Lares te enseña a luchar con dos hojas a cambio de puntos de aprendizaje.
+[/list]
+[b]Antes de empezar[/b]
+[list]
+[*]Necesita La Noche del Cuervo y una [b]partida nueva[/b]. Tiene sus propias partidas guardadas.
+[*]No necesita ningún otro mod.
+[*]Primera versión. Las armas, las conversaciones y los mundos se han probado uno a uno, pero no en una partida completa. Si ves algo raro, cuéntalo en los comentarios.
+[/list]
+
+[h1]Credits / Créditos[/h1]
+[list]
+[*]Gothic II, its scripts, animations and sounds: Piranha Bytes and the owners of Gothic.
+[*]Ikarus, by Sektenspinner, with Gottfried, mud-freak and Neconspictor.
+[*]LeGo, by Lehona and contributors.
+[*]3D models made with Bob (MIT), by bndrwe.
+[*]Weapon pictures and story texts made with the help of AI. / Las imágenes de las armas y los textos de la historia están hechos con ayuda de IA.
+[/list]
+Free, non-commercial, unofficial mod. / Mod gratuito, no comercial y no oficial.

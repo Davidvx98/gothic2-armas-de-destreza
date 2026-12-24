@@ -1,0 +1,6 @@
+Armas de Destreza. Mod gratuito y no comercial para Gothic II: La Noche del Cuervo.
+
+- Gothic II, sus scripts, modelos, animaciones y sonidos: Piranha Bytes / Pluto 13 GmbH.
+- Ikarus 1.2.3, de Sektenspinner, con Gottfried, mud-freak y Neconspictor: github.com/Lehona/Ikarus
+- LeGo 2.9.0, de Lehona y colaboradores: github.com/Lehona/LeGo
+- Imágenes de las armas y textos de la historia hechos con IA (OpenAI Codex). Modelos hechos con Bob (MIT): github.com/bndrwe/bob

@@ -1,0 +1,206 @@
+{
+  "titulo": "Para cuando se me olvide",
+  "ficha": [
+    "Un cuaderno viejo y manchado.",
+    "La letra empeora hacia el final."
+  ],
+  "paginas": [
+    [
+      "No pongo mi nombre porque nunca hizo falta. En Khorinis me llamaban el silencioso. No me oían llegar y yo no les daba conversación. La gente agradece lo primero bastante menos que lo segundo.",
+      "Escribo esto para acordarme de mis hojas. Las escondí yo mismo, en tres lugares de esta isla. Ahora cierro los ojos y los sitios se me amontonan. Maldita cabeza."
+    ],
+    [
+      "Trabajé para los de abajo durante décadas. Pagaban sin hacer preguntas. Yo tampoco las hacía, salvo una vez. No me gustó la respuesta y no volví a preguntar.",
+      "Acabé entre piratas, luego entre ruinas viejas y, al final, detrás de la Barrera. Aquí los días son largos y la memoria corta. Si escribo los encargos junto a las hojas, quizá recuerde dónde las dejé."
+    ],
+    [
+      "Aguijón. En Khorinis la dejé junto a la cueva de una mujer que curaba con hierbas. Vivía sola, bosque adentro, a espaldas de la granja de Sekob. El veneno de la hoja era mío. El antídoto, suyo.",
+      "Dama Blanca. La dejé con un armero que atendía un puesto en la plaza del mercado de la ciudad. Desviaba golpes mejor que él. La espada, digo. El hombre cobraba hasta por mirar."
+    ],
+    [
+      "Estilete del gremio. En las cloacas de Khorinis, donde se reúnen los míos. Lo dejé en una sala después de atravesar una coraza con él. El dueño de la coraza seguía dentro.",
+      "Ropera del duelista. La escondí en unas ruinas de los montes cercanos a las tierras de Onar, junto a una mina. Allí maté a un hombre que insistía en batirse con reglas. Me las explicó todas.",
+      "Las Gemelas. Las dejé para un armero entre los mercenarios de la granja del terrateniente más rico de Khorinis. Dos hojas iguales. Dos clientes menos."
+    ],
+    [
+      "Susurro. Se la di a Attila, mi último aprendiz. Es la única que regalé. El chico sabía cuándo callar y dónde clavarla. Por la espalda, si podía. Un oficio honrado a su manera.",
+      "Luna menguante. La clavé en el lomo de un trol negro, allá arriba, en las montañas de Khorinis. Era el bicho más grande que he visto en la isla. No esperé a que se cayera. Corrí bastante bien para mi edad."
+    ],
+    [
+      "Torbellino. En Jharkendar la dejé en el suelo de un cañón seco, entre piedras y bestias. Fui a recogerla al día siguiente. Al menos eso creo. Había demasiados dientes para buscar con calma.",
+      "Kris sangriento. Lo escondí cerca de una mina de oro en el pantano de Jharkendar. Un capataz me debía dinero allí. Ya no me lo debe. La hoja sí que tendría que haberla recuperado."
+    ],
+    [
+      "Saqueadora. Se la dejé a un pirata que guardaba las mercancías del campamento de la playa de Jharkendar. Cada muerto parecía traerme unas monedas más. A él le gustó esa parte. A mí también.",
+      "Alas de cuervo. Bajé con los dos sables hasta el fondo del templo enterrado de Adanos, en Jharkendar. Los escondí allí. Soñé con un cuervo aquella noche. O fue un graznido de verdad. En cualquier caso, dormí mal."
+    ],
+    [
+      "Insaciable. La dejé en una cripta del Valle de las Minas, junto a un mago muerto. Cuanto más mataba con ella, más fuerte se volvía. Al mago no le sirvió de nada. Estaba muerto antes de que yo llegase.",
+      "Aguja de dragón. La dejé entre las provisiones que llevaba el intendente del castillo del Valle. La hoja quema al tocar. Decían que también servía contra dragones. Yo no encontré ninguno para comprobarlo."
+    ],
+    [
+      "Sol y Luna. Escondí los dos sables en el Valle, entre roca quemada, cerca de un volcán. De día quemaban. De noche cerraban heridas. Procuraba que la herida fuese mía antes de probarlo.",
+      "Filo del asesino. Mi favorita y la última que escondí. Salí de noche del Campamento Nuevo y subí más allá de las cabañas. Después... ¿la roca, el camino? No lo sé. Maldita sea. Recuerdo la mano cerrándose sobre ella, pero no dónde la solté."
+    ],
+    [
+      "Si encuentro el Filo, no volveré a esconderlo. Eso dije también de las otras. Quizá por eso he acabado escribiendo como un idiota, con las manos manchadas y la cabeza llena de agujeros.",
+      "La última noche subí solo. Por encima de las cabañas. De eso sí me acuerdo. Había una pendiente y luego... nada. Era mi mejor hoja. Duele más olvidarla que cualquiera de las heridas que me hicieron."
+    ]
+  ],
+  "diario": "He encontrado un cuaderno entre mis cosas de la colonia. Era de un asesino que escondió quince armas por Khorinis, Jharkendar y el Valle. Tendré que descifrar sus notas. Lares quizá sepa algo.",
+  "lares_quien": {
+    "opcion": "¿Conociste al asesino silencioso?",
+    "frases": [
+      {
+        "quien": "heroe",
+        "texto": "¿Conociste al asesino silencioso?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Sí, tío. Vivió en el Campamento Nuevo cuando yo mandaba a los bribones."
+      },
+      {
+        "quien": "otro",
+        "texto": "Nadie sabía cómo se llamaba. Llegaba sin hacer ruido y hablaba lo justo."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Y tú cómo lo conociste?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Me enseñó a luchar con una hoja en cada mano. Por eso puedo enseñarte yo."
+      },
+      {
+        "quien": "otro",
+        "texto": "Me caía bien. Aunque nunca le daba la espalda si podía evitarlo."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Qué fue de él?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Murió en la colonia, tío. La Barrera todavía seguía en pie."
+      }
+    ],
+    "diario": "Lares conoció al viejo en el Campamento Nuevo. Aprendió de él a luchar con dos hojas. El asesino murió antes de caer la Barrera."
+  },
+  "lares_pistas": {
+    "opcion": "¿Qué sabes de sus hojas en el Valle?",
+    "frases": [
+      {
+        "quien": "heroe",
+        "texto": "¿Sabes dónde escondió sus hojas en el Valle?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Algo, tío. Con el Filo estaba obsesionado. Era su favorita."
+      },
+      {
+        "quien": "otro",
+        "texto": "Lo vi subir solo, de noche, más arriba de las cabañas del Campamento Nuevo."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Viste dónde la dejó?"
+      },
+      {
+        "quien": "otro",
+        "texto": "No. Y a él se le borró de la cabeza. Aquello le dolía de verdad."
+      },
+      {
+        "quien": "otro",
+        "texto": "De las otras habló de una cripta, del castillo y de tierra quemada. No sé más."
+      }
+    ],
+    "diario": "Lares vio al viejo subir de noche, solo, por encima de las cabañas del Campamento Nuevo. Podría empezar allí a buscar el Filo."
+  },
+  "cassia": {
+    "opcion": "Háblame del asesino silencioso",
+    "frases": [
+      {
+        "quien": "heroe",
+        "texto": "¿Qué sabes del asesino silencioso?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Trabajó décadas para nuestra cofradía. Era discreto y cumplía sus encargos."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Y su aprendiz?"
+      },
+      {
+        "quien": "otro",
+        "texto": "El último fue Attila. El viejo le regaló Susurro. No regaló ninguna otra hoja."
+      },
+      {
+        "quien": "otro",
+        "texto": "Si buscas esa daga, busca a nuestro asesino callado. Es un asunto entre vosotros."
+      },
+      {
+        "quien": "otro",
+        "texto": "Te aconsejo que seas amable. Yo siempre lo soy."
+      }
+    ],
+    "diario": "El viejo trabajó para la cofradía y regaló Susurro a su último aprendiz, Attila. Cassia me remite a él si busco la daga."
+  },
+  "jesper": {
+    "opcion": "¿Qué sabes del Estilete del gremio?",
+    "frases": [
+      {
+        "quien": "heroe",
+        "texto": "¿Qué sabes del Estilete del gremio?"
+      },
+      {
+        "quien": "otro",
+        "texto": "El viejo lo dejó aquí abajo. Nunca salió de estas cloacas."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Lo conociste?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Me enseñó a andar sin ruido. Yo aprendí. Otros no viven lo suficiente."
+      },
+      {
+        "quien": "otro",
+        "texto": "Busca si quieres. Pero procura no meter las manos donde no debes."
+      }
+    ],
+    "diario": "Jesper aprendió sigilo del viejo. Dice que el Estilete del gremio sigue en las cloacas."
+  },
+  "ramirez": {
+    "opcion": "¿Buscaste la colección del viejo?",
+    "frases": [
+      {
+        "quien": "heroe",
+        "texto": "¿Buscaste las hojas del viejo?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Claro. Quince hojas valen mucho oro. Buscarlas da más trabajo del que esperaba."
+      },
+      {
+        "quien": "heroe",
+        "texto": "¿Encontraste alguna?"
+      },
+      {
+        "quien": "otro",
+        "texto": "Vi una espada blanca a la venta en la plaza del mercado. A plena vista."
+      },
+      {
+        "quien": "otro",
+        "texto": "Y una daga de nombre venenoso en casa de una curandera del bosque. También la vende."
+      },
+      {
+        "quien": "otro",
+        "texto": "No compré ninguna. Me gusta más cuando el oro viene hacia mí."
+      }
+    ],
+    "diario": "Ramírez vio una espada blanca en la plaza del mercado y una daga de nombre venenoso a la venta en casa de una curandera del bosque."
+  },
+  "historia": "Nadie supo cómo se llamaba. Durante décadas trabajó en Khorinis para la cofradía de ladrones que vivía bajo la ciudad. Le llamaban el asesino silencioso porque no se le oía llegar y porque casi nunca hablaba. Sus clientes apreciaban ambas cosas. Sus víctimas apenas tenían tiempo de decidirse.\n\nReunió quince armas a lo largo de su vida. Algunas le sirvieron para cobrar deudas, otras para terminar discusiones. Cada hoja tenía su historia, aunque él prefería hablar de lo que cortaban. A su último aprendiz, Attila, le regaló una daga llamada Susurro. Fue la única que dio a nadie.\n\nTambién navegó con piratas. Así llegó a Jharkendar, una región apartada de la isla, llena de ruinas de un pueblo antiguo. Pasó allí una temporada antes de volver a sus asuntos. Con los años escondió su colección en Khorinis, Jharkendar y el Valle de las Minas. Tenía sus motivos. Conservarlos todos en la memoria resultó más difícil.\n\nYa viejo, lo apresaron y lo arrojaron a la colonia penal, detrás de la Barrera mágica. Allí vivió en el Campamento Nuevo. Lares, que mandaba a los bribones, aprendió de él a luchar con una hoja en cada mano. El viejo aún era buen maestro, aunque empezaba a olvidar cosas que le importaban.\n\nEscribió un cuaderno para recordar sus armas. Anotó encargos, personas y fragmentos de lugares, se corrigió y se enfadó cuando no pudo recordar más. Murió en la colonia antes de la caída de la Barrera. El cuaderno acabó entre las cosas de otro preso, que lo conservó sin abrirlo. Ahora alguien tendrá que leerlo y decidir cuánto valen las palabras de un hombre con mala memoria."
+}
