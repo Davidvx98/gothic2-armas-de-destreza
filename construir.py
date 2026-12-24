@@ -1,18 +1,19 @@
 """Construye el mod.
 
-    python construir.py mod <copia>      EL MOD: compila los scripts del juego con Ikarus, LeGo y los nuestros en una copia de pruebas y
+    python construir.py mod <copia> [xx] EL MOD, en todos los idiomas o solo en esos: compila los scripts del juego con Ikarus, LeGo y los nuestros en una copia de pruebas y
                                          deja en Content/ lo que se sube al Workshop. No necesita ningun otro mod.
     python construir.py                  el paquete de las pruebas rapidas (pruebas/ArmasDestreza.vdf), que entra en el juego con Ninja
     python construir.py mallas <copia>   escribe las mallas en una copia del juego, para que el las compile (pruebas/mallas.d)
     python construir.py recoger <copia>  trae de esa copia las mallas compiladas a mallas/
 
 La <copia> de "mod" es una copia limpia del juego: se le escriben encima los scripts. GOTHIC2=<carpeta del juego> si no esta en
-D:/SteamLibrary: de ahi salen las animaciones de una mano que se transforman. Los scripts originales, de fuentes/scripts-es.zip (ver fuentes/LEEME.md).
+D:/SteamLibrary: de ahi salen las animaciones de una mano que se transforman. Los scripts originales, de fuentes/scripts-xx.zip (ver fuentes/LEEME.md).
 """
 import atexit
 import io
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -25,13 +26,17 @@ sys.dont_write_bytecode = True
 import numpy as np
 
 import animaciones
+import letras
 import modelos
 import modelos_bob
+import traducir
 
 RAIZ = Path(__file__).resolve().parent
 JUEGO = Path(os.environ.get("GOTHIC2", "D:/SteamLibrary/steamapps/common/Gothic II"))
 NOMBRE = "ArmasDestreza"
 SALIDA = RAIZ / "pruebas" / f"{NOMBRE}.vdf"
+ESPANOL = "Armas de Destreza", "La campana de La Noche del Cuervo con quince armas nuevas para luchar con destreza"
+INGLES = "Dexterity Weapons", "The Night of the Raven campaign with fifteen new weapons for dexterity fighters"
 PAREJAS = "AD_GEMELA", "AD_LUNA", "AD_CUERVO"
 CABECERA, ENTRADA, DIR, ULTIMA = 296, 80, 0x80000000, 0x40000000
 
@@ -117,9 +122,15 @@ def mallas(lee):
     return out
 
 
+TURNO = []
+
+
 def pedir_turno():
-    """Espera a que no haya otra partida de prueba de este mod. Se suelta al terminar el programa."""
+    """Espera a que no haya otra partida de prueba de este mod. Se suelta al terminar el programa; si ya es nuestro, sigue."""
     turno = RAIZ / "pruebas/partida.lock"
+    if TURNO:
+        turno.touch()
+        return
     while True:
         try:
             os.close(os.open(turno, os.O_CREAT | os.O_EXCL))
@@ -131,6 +142,7 @@ def pedir_turno():
             except FileNotFoundError:
                 pass
             time.sleep(1)
+    TURNO.append(turno)
     atexit.register(lambda: turno.unlink(missing_ok=True))
 
 
@@ -144,12 +156,8 @@ def jugar(orden, log, entorno):
     return r
 
 
-def scripts():
-    """{nombre: texto de los nuestros, como los quiere el juego}"""
-    return {f.name: f.read_text("utf-8").replace("\n", "\r\n").encode("cp1252") for f in sorted((RAIZ / "scripts").iterdir())}
-
-
 def frases_nuevas():
+    """[(nombre, frase en espanol)] de los dialogos nuevos"""
     return re.findall(r'AI_Output \(\w+, \w+, "(\w+_AD_\w+)"\);\s*//(.+)', (RAIZ / "scripts/AD_Historia.d").read_text("utf-8"))
 
 
@@ -162,16 +170,18 @@ def silencio(texto):
     return f.getvalue()
 
 
-def subtitulos():
+def subtitulos(codigo="es"):
     """La biblioteca de frases del juego (BIN_SAFE de ZenGin) con las de los dialogos nuevos: AI_Output (..., "DIA_..._AD_..."); //texto"""
-    with zipfile.ZipFile(RAIZ / "fuentes/scripts-es.zip") as z:
+    _, pagina, base, _ = traducir.IDIOMAS[codigo]
+    d = traducir.cargar(codigo)
+    with zipfile.ZipFile(RAIZ / f"fuentes/scripts-{base}.zip") as z:
         b = z.read(next(n for n in z.namelist() if n.lower().endswith("/ou.bin")))
     ini = b.index(b"\nEND\n") + 5
     version, objetos, claves = struct.unpack_from("<3I", b, ini)
     cuenta = b.index(b"\x12\0\0\0\0\x02", ini) + 6                     # NumOfItems
-    frases = frases_nuevas()
+    frases = [(n, d[t.strip()]) for n, t in frases_nuevas()]
     assert version == 2 and b[claves - 5:claves] == b"\x01\x02\0[]" and objetos == 1 + 3 * int.from_bytes(b[cuenta:cuenta + 4], "little") and len(frases) == len(dict(frases)) > 0
-    txt = lambda s: b"\x01" + struct.pack("<H", len(s.encode("cp1252"))) + s.encode("cp1252")
+    txt = lambda s: b"\x01" + struct.pack("<H", len(s.encode(pagina))) + s.encode(pagina)
     clave = lambda n: b"\x12" + struct.pack("<I", n)
     nuevas = b""
     for i, (nombre, texto) in enumerate(frases):
@@ -194,11 +204,11 @@ def recursos(lee, con_mallas=True):
     return out
 
 
-def compilar(copia, prueba=None):
+def compilar(copia, prueba=None, codigo="es"):
     """El GOTHIC.DAT del juego entero con lo nuestro dentro (y el guion de una prueba, si lo hay). Devuelve sus bytes."""
     raiz = copia / "_work/Data/Scripts"
     contenido = raiz / "Content"
-    with zipfile.ZipFile(RAIZ / "fuentes/scripts-es.zip") as z:
+    with zipfile.ZipFile(RAIZ / f"fuentes/scripts-{traducir.IDIOMAS[codigo][2]}.zip") as z:
         for n in z.namelist():
             k = n.lower().find("/_work/data/scripts/")
             if k > 0 and not n.endswith("/") and "_compiled" not in n:
@@ -211,12 +221,12 @@ def compilar(copia, prueba=None):
                 d = contenido / lib / f.relative_to(RAIZ / "fuentes" / lib)
                 d.parent.mkdir(parents=True, exist_ok=True)
                 d.write_bytes(f.read_bytes())
-    nuestros = {n: b for n, b in scripts().items() if n not in ("Content_G2.src", "AD_Ninja.d")}
+    nuestros = {n: b for n, b in traducir.traducidos(codigo).items() if n not in ("Content_G2.src", "AD_Ninja.d")}
 
     def cambia(ruta, antes, despues):
-        t = ruta.read_bytes().decode("cp1252")
+        t = ruta.read_bytes().decode("latin1")
         assert t.count(antes) == 1, (ruta.name, antes, t.count(antes))
-        ruta.write_bytes(t.replace(antes, despues).encode("cp1252"))
+        ruta.write_bytes(t.replace(antes, despues).encode("latin1"))
     orden = [l.split("\\")[-1] for l in (RAIZ / "scripts/Content_G2.src").read_text("utf-8").split() if l in nuestros]
     assert set(orden) == set(nuestros), "Content_G2.src no nombra todos los scripts"
     if prueba:
@@ -235,7 +245,7 @@ def compilar(copia, prueba=None):
     pedir_turno()
     hora, log = time.time(), RAIZ / "pruebas/compilar.log"
     orden = [sys.executable, "-I", str(RAIZ / "pruebas/oculto.py"), "ad_compila", sys.executable, "-I", str(RAIZ / "pruebas/rapido.py"), str(copia), str(log), "60", "-game:GothicGame.ini", "-zreparse", "-zlog:9,s"]
-    jugar(orden, log, {"HASTA": "FATAL !|Loading FIGHT.DAT"})
+    jugar(orden, log, {"HASTA": "FATAL !|(Loading|Saving) FIGHT.DAT"})
     for l in log.read_text("utf-8", "replace").splitlines():
         if "Fatal" in l:
             sys.exit("NO COMPILA: " + l)
@@ -244,12 +254,12 @@ def compilar(copia, prueba=None):
 
 
 INI = """[INFO]
-Title=Armas de Destreza
-Description=La campana de La Noche del Cuervo con quince armas nuevas para luchar con destreza
-Version=1.0
+Title={titulo}
+Description={descripcion}
+Version=1.1
 
 [FILES]
-VDF=ArmasDestreza.mod
+VDF={mods}
 Game=Content\\Gothic
 FightAI=Content\\Fight
 Menu=System\\Menu
@@ -280,12 +290,32 @@ def empaquetar(destino, archivos):
     print(f"OK: {destino.name}, {len(archivos)} archivos, {destino.stat().st_size / 1e6:.1f} MB")
 
 
-def hacer_mod(copia, destino, todo, prueba=None):
-    dat = compilar(copia.resolve(), prueba)
-    empaquetar(destino / f"Data/ModVDF/{NOMBRE}.mod", todo | {"_WORK/DATA/SCRIPTS/_COMPILED/GOTHIC.DAT": dat, "_WORK/DATA/SCRIPTS/CONTENT/CUTSCENE/AD_OU.BIN": subtitulos()}
-               | {f"_WORK/DATA/SOUND/SPEECH/{n}.WAV": silencio(t) for n, t in frases_nuevas()})
-    (destino / "System").mkdir(parents=True, exist_ok=True)
-    (destino / f"System/{NOMBRE}.ini").write_text(INI, "ascii")
+def hacer_mod(copia, destino, comun, codigos, prueba=None):
+    """Un .mod comun, otro por idioma con sus textos, y las letras de los que no usan la pagina occidental. Y el .ini de cada idioma."""
+    mods, ajustes = destino / "Data/ModVDF", destino / "System"
+    shutil.rmtree(destino, ignore_errors=True)       # solo hay lo que escribe esta funcion
+    ajustes.mkdir(parents=True)
+    todas = [traducir.cargar(c) for c in codigos]
+    mudas = {f"_WORK/DATA/SOUND/SPEECH/{n}.WAV": silencio(max((d[t.strip()] for d in todas), key=len)) for n, t in frases_nuevas()}
+    empaquetar(mods / f"{NOMBRE}.mod", comun | mudas)
+    for codigo in codigos:
+        _, pagina, _, _ = traducir.IDIOMAS[codigo]
+        lleva = [f"{NOMBRE}.mod", f"{NOMBRE}_{codigo}.mod"]
+        empaquetar(mods / lleva[1], {"_WORK/DATA/SCRIPTS/_COMPILED/GOTHIC.DAT": compilar(copia.resolve(), prueba, codigo),
+                                     "_WORK/DATA/SCRIPTS/CONTENT/CUTSCENE/AD_OU.BIN": subtitulos(codigo)})
+        if pagina != "cp1252":
+            lleva.append(f"{NOMBRE}_{pagina}.mod")
+            if not (mods / lleva[2]).exists():
+                empaquetar(mods / lleva[2], {f"_WORK/DATA/TEXTURES/_COMPILED/{n}": b for n, b in letras.fabricar(pagina).items()})
+        titulo, descripcion = ESPANOL if codigo == "es" else INGLES
+        (ajustes / ini_de(codigo)).write_text(INI.format(titulo=titulo, descripcion=descripcion, mods=" ".join(lleva)), "ascii")
+    if not prueba:
+        (RAIZ / "idiomas.yaml").write_text("".join(f"{s}: {ini_de(c)}\n" for c in codigos for s in traducir.IDIOMAS[c][0]), "ascii")
+
+
+def ini_de(codigo):
+    """El espanol conserva el nombre de la 1.0, y con el sus partidas guardadas"""
+    return f"{NOMBRE}.ini" if codigo == "es" else f"{NOMBRE}_{codigo}.ini"
 
 
 if __name__ == "__main__":
@@ -304,6 +334,6 @@ if __name__ == "__main__":
             (RAIZ / "mallas" / f.name.upper()).write_bytes(f.read_bytes())
     todo = recursos(lee, modo != "mallas")
     if modo == "mod":
-        hacer_mod(copia, RAIZ / "Content", todo)
+        hacer_mod(copia, RAIZ / "Content", todo, sys.argv[3:] or list(traducir.IDIOMAS))
     else:
-        empaquetar(SALIDA, todo | {f"NINJA/{NOMBRE}/{n}": b for n, b in scripts().items()})
+        empaquetar(SALIDA, todo | {f"NINJA/{NOMBRE}/{n}": b for n, b in traducir.traducidos("es").items()})

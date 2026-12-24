@@ -10,11 +10,12 @@ A mod for **Gothic II: Night of the Raven**. An old assassin hid his collection 
 
 It is the complete campaign with fifteen new unique weapons for characters who raise dexterity instead of strength: daggers, fine swords, pairs (one blade in each hand) and two-handed double blades. Each one has its own effect, and the notebook gives one clue for each. Lares and the thieves' guild tell the rest of the story, and Lares teaches you to fight with two blades.
 
-- **The game texts are in Spanish only.** The new conversations have subtitles but no voices.
+- **Languages:** the whole campaign in English, German, French, Italian, Polish, Czech, Russian and Spanish. In Hungarian, Romanian and Ukrainian everything the mod adds is translated and the rest is in English.
+- The new conversations have subtitles but no voices.
 - It needs a new game and no other mod.
 - First version: weapons, conversations and worlds were tested one by one, but not in a full playthrough. If you find a bug, please open an issue.
 
-**Install:** subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862058196) and pick *Armas de Destreza* in the launcher. Without the Workshop, copy the contents of the zip from the [latest release](https://github.com/Davidvx98/gothic2-armas-de-destreza/releases) into your Gothic II folder and start it with GothicStarter.
+**Install:** subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862058196) and pick the mod in the launcher. Without the Workshop, copy the contents of the zip from the [latest release](https://github.com/Davidvx98/gothic2-armas-de-destreza/releases) into your Gothic II folder and start it with GothicStarter.
 
 **Build:** the full guide, in Spanish, is in [LEEME.md](LEEME.md). It contains spoilers. You need Windows, the game, Python with NumPy and Pillow, and the downloads listed in [fuentes/LEEME.md](fuentes/LEEME.md).
 
@@ -24,7 +25,8 @@ Un mod para **Gothic II: La Noche del Cuervo**. Un viejo asesino escondió su co
 
 Es la campaña completa con quince armas únicas nuevas para personajes que suben destreza en vez de fuerza: dagas, espadas finas, parejas (una hoja en cada mano) y hojas dobles a dos manos. Cada una tiene su propio efecto, y el cuaderno da una pista de cada una. Lares y la cofradía de ladrones cuentan el resto de la historia, y Lares te enseña a luchar con dos hojas.
 
-- **Los textos están solo en español.** Las conversaciones nuevas van con subtítulos y sin voz.
+- **Idiomas:** la campaña entera en español, inglés, alemán, francés, italiano, polaco, checo y ruso. En húngaro, rumano y ucraniano está traducido lo que añade el mod y el resto va en inglés.
+- Las conversaciones nuevas van con subtítulos y sin voz.
 - Necesita una partida nueva y ningún otro mod.
 - Primera versión: las armas, las conversaciones y los mundos se han probado uno a uno, pero no en una partida completa. Si encuentras un fallo, abre una *issue*.
 
@@ -42,4 +44,4 @@ Our own work (scripts, models, pictures, texts and tools) is free to use under t
 
 Lo nuestro (scripts, modelos, imágenes, textos y herramientas) es de uso libre, con licencia [MIT](LICENSE). No cubre Gothic II, sus scripts, animaciones y sonidos, ni Ikarus y LeGo, que son de sus dueños. El paquete listo para jugar lleva partes compiladas de ellos, como cualquier mod independiente de Gothic. Ver [CREDITOS.txt](CREDITOS.txt).
 
-Free, non-commercial, unofficial. Weapon pictures and story texts were made with the help of AI. / Gratuito, no comercial y no oficial. Las imágenes de las armas y los textos de la historia están hechos con ayuda de IA.
+Free, non-commercial, unofficial. Weapon pictures, story texts and translations were made with the help of AI. / Gratuito, no comercial y no oficial. Las imágenes de las armas, los textos de la historia y las traducciones están hechos con ayuda de IA.

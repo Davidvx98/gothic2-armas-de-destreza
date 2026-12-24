@@ -3,7 +3,8 @@ An old assassin hid his collection of blades all over the island, and now he can
 
 This is the complete Night of the Raven campaign with fifteen new unique weapons for characters who raise [b]dexterity[/b] instead of strength.
 
-[b]The game texts are in Spanish only.[/b]
+[b]Languages[/b]
+English, German, French, Italian, Polish, Czech, Russian and Spanish: the whole campaign. Hungarian, Romanian and Ukrainian: everything the mod adds is translated and the rest of the campaign is in English. Pick yours in the launcher. The voices are those of your copy of the game.
 
 [list]
 [*][b]Daggers[/b]: faster attacks, more damage from behind.
@@ -31,7 +32,8 @@ Un viejo asesino escondió su colección de hojas por toda la isla y ya no recue
 
 Es la campaña completa de La Noche del Cuervo con quince armas únicas nuevas para personajes que suben [b]destreza[/b] en vez de fuerza.
 
-[b]Los textos del juego están solo en español.[/b]
+[b]Idiomas[/b]
+Español, inglés, alemán, francés, italiano, polaco, checo y ruso: la campaña entera. Húngaro, rumano y ucraniano: lo que añade el mod está traducido y el resto de la campaña va en inglés. Elige el tuyo en el lanzador. Las voces son las de tu copia del juego.
 
 [list]
 [*][b]Dagas[/b]: atacan más rápido y hacen más daño por la espalda.
@@ -60,6 +62,8 @@ Es la campaña completa de La Noche del Cuervo con quince armas únicas nuevas p
 [*]Ikarus, by Sektenspinner, with Gottfried, mud-freak and Neconspictor.
 [*]LeGo, by Lehona and contributors.
 [*]3D models made with Bob (MIT), by bndrwe.
-[*]Weapon pictures and story texts made with the help of AI. / Las imágenes de las armas y los textos de la historia están hechos con ayuda de IA.
+[*]Game texts in each language: gothic-2-addon-scripts, by VaanaCZ and contributors.
+[*]Lato font (SIL OFL 1.1), by Łukasz Dziedzic.
+[*]Weapon pictures, story texts and translations made with the help of AI. / Las imágenes de las armas, los textos de la historia y las traducciones están hechos con ayuda de IA.
 [/list]
 Free, non-commercial, unofficial mod. / Mod gratuito, no comercial y no oficial.

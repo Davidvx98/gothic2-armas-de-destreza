@@ -29,7 +29,17 @@ Es la campaña normal de Gothic 2: La Noche del Cuervo con quince armas únicas 
 
 Estas conversaciones nuevas van con subtítulos y sin voz.
 
-No necesita ningún otro mod. Los textos están en español.
+No necesita ningún otro mod.
+
+## Idiomas
+
+El lanzador elige el tuyo, y se puede cambiar ahí. Las voces son las de tu copia del juego.
+
+| Idioma | Qué está traducido |
+|---|---|
+| Español, inglés, alemán, francés, italiano, polaco, checo y ruso | La campaña entera |
+| Húngaro, rumano y ucraniano | Todo lo que añade el mod. El resto de la campaña va en inglés, porque no hay versión pública del juego |
+| Chino | Sale en inglés: la letra del juego solo admite 127 caracteres además de los ingleses |
 
 ## Cómo funciona el daño
 
@@ -118,17 +128,18 @@ La *Espada magistral* del juego pide solo 60 de destreza y pega 120: por eso las
 | `modelos_bob.py`, `modelos.py`, `animaciones.py` | Hacen los modelos con sus texturas (con Bob, calcando `imagenes/recortadas`) y las animaciones |
 | `bob/` | Los guiones de Bob y las mallas que salen de él. El programa, `bob.exe` 1.2.1, se baja de [su página](https://github.com/bndrwe/bob/releases) |
 | `mallas/` | Esas mallas ya compiladas por el juego |
-| `construir.py` | Junta todo en un paquete |
+| `construir.py` | Junta todo: un paquete común, otro por idioma y las letras de los que no usan la occidental (`letras.py`) |
+| `idiomas/` y `traducir.py` | Las traducciones y cómo se piden. `cabe.py` mide si caben en pantalla |
 | `pruebas/` | Guiones que juegan solos en una copia del juego, y sus resultados |
 | `imagenes/` | Los dibujos de las armas |
 | `historia/` | El encargo a Codex (Terra) y los textos que escribió |
 
 Hace falta Windows, Python con NumPy y Pillow, y tener el juego instalado. Si no está en `D:/SteamLibrary`, se indica con `GOTHIC2=<carpeta del juego>`. `<copia>` es siempre una copia del juego para pruebas, nunca la de Steam.
 
-**El mod para jugar** es lo que hay en `Content/`: un solo archivo, `ArmasDestreza.mod`, y su `.ini`.
+**El mod para jugar** es lo que hay en `Content/`: los `.mod` y un `.ini` por idioma.
 
-1. `python construir.py mod <copia>` lo compila entero (medio minuto). La copia tiene que ser limpia, sin Ninja ni Toolkit, y los scripts originales salen de `fuentes/scripts-es.zip`.
-2. `python publicar.py 3862058196` actualiza el del Workshop. Sin número publica uno nuevo, **oculto**, con `preview.jpg` de portada y la descripción de `workshop.txt`; se hace visible desde su página. Hace falta tener Steam abierto y haber aceptado el acuerdo del Workshop.
+1. `python construir.py mod <copia>` lo compila en los once idiomas (unos cuatro minutos); con `es` o `en ru` detrás, solo en esos. La copia tiene que ser limpia, sin Ninja ni Toolkit, y los scripts originales salen de `fuentes/scripts-xx.zip`, uno por idioma.
+2. `python publicar.py 3862058196` actualiza el del Workshop. Sin número publica uno nuevo, **oculto**, con `preview.jpg` de portada y la descripción de `workshop.txt`; se hace visible desde su página. `describir.ps1` cambia después el título y la descripción. Hace falta tener Steam abierto y haber aceptado el acuerdo del Workshop.
 
 Para rehacer un modelo: `python modelos_bob.py AD_SOL` (calca su pintura, llama a Bob y lo comprueba), y después `mallas`, el guion `mallas.d` y `recoger`, de la tabla de abajo. Las pinturas se piden con `imagenes/pedir.sh` y se recortan con `imagenes/recortar.py`. Las dos láminas de referencia que usa `pedir.sh` llevan arte del juego y no están aquí.
 

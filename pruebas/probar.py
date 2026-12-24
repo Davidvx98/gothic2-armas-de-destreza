@@ -7,6 +7,7 @@ Mete en la copia el paquete ya construido y otro parche, ArmasPrueba, con el gui
 de partida. Escribe lo que el guion diga con Patch_AP_Di (texto) y los errores del juego. INI=<otro.ini de system/> para empezar en otro mundo; PAQUETE=<otro .vdf del mod>.
 PARTIDA=puerto: empieza en la partida guardada pruebas/partidas/puerto (Khorinis de madrugada, junto a Lares, con los saludos pasados y el
 cuaderno leido). Se rehace con el guion puerto.d y GUARDAR=puerto, y hay que hacerlo si cambian los scripts del mod.
+IDIOMA=ru: con MOD, en ese idioma (por defecto, es).
 MOD=1: prueba el mod independiente (lo compila entero, 25 s mas) en una copia limpia. Sin MOD entra con Ninja, y la copia necesita Ninja.dll, BugslayerUtil*.dll y Toolkit.vdf (del Workshop) y Gothic.ini en ventana.
 """
 import os
@@ -39,9 +40,13 @@ texto = BASE % cuerpo
 como_script = lambda t: t.replace("\n", "\r\n").encode("cp1252")
 ini = os.environ.get("INI", "GothicGame.ini")
 if "MOD" in os.environ:                              # el mod de verdad, compilado con el guion dentro y puesto como lo pone el launcher
-    construir.hacer_mod(copia, copia / "mod", construir.recursos(construir.animaciones_del_juego()), como_script(texto))
-    (copia / "mod/Data/ModVDF/ArmasDestreza.mod").replace(copia / "Data/ArmasDestreza.mod")
-    ini = "ArmasDestreza.ini"
+    idioma = os.environ.get("IDIOMA", "es")
+    construir.hacer_mod(copia, copia / "mod", construir.recursos(construir.animaciones_del_juego()), [idioma], texto.replace("\n", "\r\n").encode("ascii", "replace"))
+    for f in (copia / "Data").glob("ArmasDestreza*.mod"):
+        f.unlink()
+    for f in (copia / "mod/Data/ModVDF").iterdir():
+        f.replace(copia / "Data" / f.name)
+    ini = construir.ini_de(idioma)
     (copia / "system" / ini).write_bytes((copia / "mod/System" / ini).read_bytes())
 else:
     construir.pedir_turno()
@@ -50,7 +55,7 @@ else:
     time.sleep(2)                                    # el de prueba tiene que ser mas nuevo: Ninja los ordena por fecha
     construir.crear_vdf(copia / "Data/ArmasPrueba.vdf", {"NINJA/ArmasPrueba/Content_G2.src": b"Ikarus\r\nLeGo\r\nprueba.d\r\n", "NINJA/ArmasPrueba/prueba.d": como_script(texto + NINJA)}, "prueba")
 log = AQUI / f"{guion.stem}_{copia.name}.log"
-ranura = copia / ("saves_armasdestreza" if "MOD" in os.environ else "Saves") / "savegame15"
+ranura = copia / ("saves_" + ini[:-4].lower() if "MOD" in os.environ else "Saves") / "savegame15"
 if "PARTIDA" in os.environ:
     shutil.copytree(AQUI / "partidas" / os.environ["PARTIDA"], ranura, dirs_exist_ok=True)
     os.environ["CARGA"] = "7"

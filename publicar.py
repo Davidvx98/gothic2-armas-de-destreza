@@ -3,7 +3,7 @@
     python publicar.py              lo publica por primera vez, OCULTO; se hace visible desde su pagina
     python publicar.py <numero>     actualiza ese mod con lo que haya en Content/
 
-La descripcion sale de workshop.txt. El programa de Steam no deja cambiarla despues: eso se hace en la pagina.
+La descripcion sale de workshop.txt. El programa de Steam no deja cambiarla despues: eso lo hace describir.ps1, o tu en la pagina.
 """
 import os
 import subprocess
@@ -20,9 +20,9 @@ def utf8(t):
 
 
 orden = [str(JUEGO / "launcher/GothicSteamWorkshopUploader.exe"), "update" if sys.argv[1:] else "publish", "--game=g2",
-         "--tags=Standalone,Spanish", f"--content={RAIZ / 'Content'}", f"--preview={RAIZ / 'preview.jpg'}", "--modini=ArmasDestreza.ini"]
+         "--tags=Standalone,English,German,French,Italian,Polish,Czech,Russian,Spanish,Hungarian,Romanian,Ukrainian", f"--content={RAIZ / 'Content'}", f"--preview={RAIZ / 'preview.jpg'}", f"--modinilanguages={RAIZ / 'idiomas.yaml'}"]
 if sys.argv[1:]:
-    orden.append(f"--mod={int(sys.argv[1])}")
+    orden += [f"--mod={int(sys.argv[1])}", "--changenote=" + utf8((RAIZ / "cambios.txt").read_text("utf-8").strip())]
 else:
     orden += ["--title=Armas de Destreza / Dexterity Weapons", "--description=" + utf8((RAIZ / "workshop.txt").read_text("utf-8").strip())]
 sys.exit(subprocess.run(orden, cwd=JUEGO / "launcher").returncode)

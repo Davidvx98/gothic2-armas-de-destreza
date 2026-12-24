@@ -12,3 +12,5 @@ pruebas/*.png
 pruebas/*.lock
 historia/*.log
 __pycache__/
+idiomas/*.salida.json
+idiomas/esquema.json
